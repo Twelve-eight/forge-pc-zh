@@ -330,11 +330,11 @@ void CrashCheckLastSession() {
         const std::string auto_off = ConfigValue("crash", "auto_disable");
         if (auto_off == "true" || auto_off == "1" || auto_off == "on") {
             ConfigSet("mods", mod.c_str(), "off");
-            SetModNote(mod, "switched off: the last session crashed in it");
+            SetModNote(mod, "已自动关闭：上次游戏在这个模组里崩溃");
             Log(FORGE_LOG_WARN, "mod %s is switched off ([crash] auto_disable); switch it on in "
                                 "the Forge menu to try again", mod.c_str());
         } else {
-            SetModNote(mod, "the last session crashed in it");
+            SetModNote(mod, "上次游戏在这个模组里崩溃");
         }
     }
     auto last = marker;

@@ -1172,12 +1172,12 @@ void ResetScripts() {
         Log(FORGE_LOG_INFO, "reset scripts: loading %s (%s)", Utf8(path).c_str(),
             known ? "was not loaded" : "new");
     }
-    char msg[128];
+    char msg[192]; // UTF-8 Chinese: 3 bytes per character
     if (fresh + retried == 0) {
-        std::snprintf(msg, sizeof msg, "Nothing to load: every plugin of an enabled mod is loaded.");
+        std::snprintf(msg, sizeof msg, "没有要加载的：已启用模组的插件都已加载。");
     } else {
-        std::snprintf(msg, sizeof msg, "Loading %zu plugin%s (%zu new, %zu retried).",
-                      fresh + retried, fresh + retried == 1 ? "" : "s", fresh, retried);
+        std::snprintf(msg, sizeof msg, "正在加载 %zu 个插件（新增 %zu，重试 %zu）。",
+                      fresh + retried, fresh, retried);
     }
     Log(FORGE_LOG_INFO, "reset scripts: %s", msg);
     std::scoped_lock lk{g_mods_lock};

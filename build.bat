@@ -27,6 +27,7 @@ cl %CFLAGS% /c /Fo%OBJ%\ src\loader.cpp src\overlay.cpp src\trace.cpp src\crash.
 rem link only the loader's own objects: plugin builds leave their .obj in %OBJ% too
 link /nologo /DLL /OUT:"%OUT%\Forge\forge.dll" /IMPLIB:%OBJ%\forge.lib %OBJ%\loader.obj %OBJ%\overlay.obj %OBJ%\trace.obj %OBJ%\crash.obj %OBJ%\config.obj %OBJ%\imgui.obj %OBJ%\imgui_draw.obj %OBJ%\imgui_tables.obj %OBJ%\imgui_widgets.obj %OBJ%\imgui_demo.obj %OBJ%\imgui_impl_vulkan.obj || exit /b 1
 copy /y data\Roboto-Medium.ttf "%OUT%\Forge\fonts\" >nul
+copy /y data\NotoSansSC-Medium.otf "%OUT%\Forge\fonts\" >nul
 if not exist "%OUT%\Forge\forge.ini" copy /y data\forge.ini "%OUT%\Forge\" >nul
 rem licenses travel with the binaries (MIT / Apache 2.0 notices)
 if not exist "%OUT%\Forge\licenses" mkdir "%OUT%\Forge\licenses"
@@ -35,6 +36,7 @@ copy /y LICENSE-MHGU-Forge.txt "%OUT%\Forge\licenses\" >nul
 copy /y THIRD_PARTY_NOTICES.md "%OUT%\Forge\licenses\" >nul
 copy /y third_party\imgui\LICENSE.txt "%OUT%\Forge\licenses\LICENSE-imgui.txt" >nul
 copy /y data\LICENSE-Roboto.txt "%OUT%\Forge\licenses\" >nul
+copy /y data\LICENSE-NotoSansSC.txt "%OUT%\Forge\licenses\" >nul
 copy /y AI_DISCLOSURE.md "%OUT%\Forge\licenses\" >nul
 
 rem example plugin: compiled to check it still builds, not installed

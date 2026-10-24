@@ -353,11 +353,19 @@ bool InitImGui() {
     SetupStyle();
     ImGui::GetStyle().FontSizeBase = g_font_size;
     const std::string font = LoaderDir() + "/fonts/Roboto-Medium.ttf";
+    const std::string cjk = LoaderDir() + "/fonts/NotoSansSC-Medium.otf";
     std::error_code ec;
     if (std::filesystem::is_regular_file(PathU8(font), ec)) {
         io.Fonts->AddFontFromFileTTF(font.c_str(), g_font_size);
     } else {
         io.Fonts->AddFontDefault();
+    }
+    // Chinese menu text: merge Noto Sans SC into the main font. ImGui 1.92 rasterizes glyphs on
+    // demand, so no glyph range table is needed and only the characters on screen cost memory.
+    if (std::filesystem::is_regular_file(PathU8(cjk), ec)) {
+        ImFontConfig merge;
+        merge.MergeMode = true;
+        io.Fonts->AddFontFromFileTTF(cjk.c_str(), g_font_size, &merge);
     }
     g_last_time = std::chrono::steady_clock::now();
     g_imgui_ready = true;
@@ -518,21 +526,22 @@ void DrawMenu() {
     if (open) {
         ImGui::SetNextWindowSize({460.0f, 360.0f}, ImGuiCond_FirstUseEver);
         if (ImGui::Begin("forge", &open)) {
-            if (LoaderHeader("About Forge")) {
+            if (LoaderHeader("关于 Forge###About Forge")) {
                 ImGui::Text("Forge PC %d.%d.%d", FORGE_PC_VERSION_MAJOR, FORGE_PC_VERSION_MINOR,
                             FORGE_PC_VERSION_PATCH);
-                ImGui::SeparatorText("Forge (Switch) by");
+                ImGui::SeparatorText("Forge（Switch 版）作者");
                 ImGui::BulletText("Fexty");
                 ImGui::BulletText("jeffi2287");
-                ImGui::SeparatorText("Libraries Used");
+                ImGui::SeparatorText("使用的库");
                 ImGui::BulletText("Dear ImGui %s", IMGUI_VERSION);
-                ImGui::BulletText("Roboto font (Apache License 2.0)");
-                ImGui::TextDisabled("Licenses: Forge/licenses/");
+                ImGui::BulletText("Roboto 字体（Apache License 2.0）");
+                ImGui::BulletText("Noto Sans SC 字体（SIL Open Font License 1.1）");
+                ImGui::TextDisabled("许可证：Forge/licenses/");
             }
-            if (LoaderHeader("Mods", ImGuiTreeNodeFlags_DefaultOpen)) {
+            if (LoaderHeader("模组###Mods", ImGuiTreeNodeFlags_DefaultOpen)) {
                 const auto mods = ListMods();
                 if (mods.empty()) {
-                    ImGui::TextDisabled("none (mods/<title id>/<mod>/)");
+                    ImGui::TextDisabled("无（mods/<title id>/<mod>/）");
                 }
                 for (const auto& m : mods) {
                     ImGui::PushID(m.name.c_str());
@@ -542,23 +551,20 @@ void DrawMenu() {
                     }
                     ImGui::SameLine();
                     if (m.busy) {
-                        ImGui::TextDisabled("switching...");
+                        ImGui::TextDisabled("切换中...");
                     } else if (m.plugins == 0) {
-                        ImGui::TextDisabled(m.enabled ? "game files only" : "off");
+                        ImGui::TextDisabled(m.enabled ? "仅游戏文件" : "已关闭");
                     } else if (!m.enabled) {
-                        ImGui::TextDisabled("off (%zu plugin%s)", m.plugins,
-                                            m.plugins == 1 ? "" : "s");
+                        ImGui::TextDisabled("已关闭（%zu 个插件）", m.plugins);
                     } else {
-                        ImGui::TextDisabled("%zu of %zu plugin%s loaded", m.loaded, m.plugins,
-                                            m.plugins == 1 ? "" : "s");
+                        ImGui::TextDisabled("已加载 %zu / %zu 个插件", m.loaded, m.plugins);
                     }
                     if (m.has_romfs) {
                         ImGui::SameLine();
-                        ImGui::TextDisabled("| game files (romfs): restart required");
+                        ImGui::TextDisabled("| 游戏文件（romfs）：需重启游戏");
                         if (ImGui::IsItemHovered()) {
-                            ImGui::SetTooltip("Game files the game already loaded stay as they "
-                                              "are. Forge only switches the mod's plugins; "
-                                              "restart the game for the files.");
+                            ImGui::SetTooltip("游戏已经读取的文件不会改变。Forge 只切换模组的插件，"
+                                              "游戏文件要重启游戏才生效。");
                         }
                     }
                     if (!m.note.empty()) {
@@ -566,18 +572,18 @@ void DrawMenu() {
                     }
                     ImGui::PopID();
                 }
-                ImGui::TextDisabled("Switches are saved in forge.ini ([mods]).");
+                ImGui::TextDisabled("开关状态保存在 forge.ini（[mods]）。");
             }
-            if (LoaderHeader("Loaded Plugins", ImGuiTreeNodeFlags_DefaultOpen)) {
+            if (LoaderHeader("已加载插件###Loaded Plugins", ImGuiTreeNodeFlags_DefaultOpen)) {
                 if (PluginCount() == 0) {
-                    ImGui::TextDisabled("none (mods/<title id>/<mod>/plugins/*.dll)");
+                    ImGui::TextDisabled("无（mods/<title id>/<mod>/plugins/*.dll）");
                 }
                 std::vector<size_t> reload;
                 ForEachPluginUi([&](size_t i, const PluginUi& ui) {
                     ImGui::PushID(static_cast<int>(i));
                     ImGui::BulletText("%s", ui.name.c_str());
                     ImGui::SameLine();
-                    if (ImGui::SmallButton("Reload")) {
+                    if (ImGui::SmallButton("重新加载###Reload")) {
                         reload.push_back(i); // outside the plugin lock
                     }
                     ImGui::PopID();
@@ -585,24 +591,22 @@ void DrawMenu() {
                 for (const size_t i : reload) {
                     RequestPluginReload(i);
                 }
-                if (ImGui::Button("Reset scripts")) {
+                if (ImGui::Button("重新扫描插件###Reset scripts")) {
                     RequestResetScripts();
                 }
                 if (ImGui::IsItemHovered()) {
-                    ImGui::SetTooltip("Looks for plugin files again and loads every plugin of an "
-                                      "enabled mod that is not loaded: new mods dropped in while "
-                                      "the game runs, plugins that were off, plugins whose hot "
-                                      "reload broke. Loaded plugins are left alone.");
+                    ImGui::SetTooltip("重新查找插件文件，加载所有已启用但尚未加载的插件："
+                                      "游戏运行中新放入的模组、之前关闭的插件、热重载失败的插件。"
+                                      "已加载的插件保持不变。");
                 }
                 if (const std::string msg = ResetScriptsMessage(); !msg.empty()) {
                     ImGui::SameLine();
                     ImGui::TextDisabled("%s", msg.c_str());
                 }
-                ImGui::TextDisabled(HotReloadOn() ? "hot reload on: rebuilt plugins reload by "
-                                                    "themselves"
-                                                  : "hot reload off ([plugins] hot_reload)");
+                ImGui::TextDisabled(HotReloadOn() ? "热重载已开启：重新编译的插件会自动重新加载"
+                                                  : "热重载已关闭（[plugins] hot_reload）");
             }
-            if (LoaderHeader("Plugin UI")) {
+            if (LoaderHeader("插件界面###Plugin UI")) {
                 DrawPluginUi();
             }
         }
