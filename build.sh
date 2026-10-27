@@ -55,10 +55,10 @@ build_objs "$OBJ/forge" "$FORGE_FLAGS" src/loader.cpp src/overlay.cpp src/trace.
   third_party/imgui/imgui_demo.cpp third_party/imgui/backends/imgui_impl_vulkan.cpp
 "$CXX" $LDFLAGS -Wl,--version-script=build-linux/forge.map -o "$OUT/Forge/forge.so" "$OBJ"/forge/*.o -ldl -lpthread
 
-cp -f data/Roboto-Medium.ttf "$OUT/Forge/fonts/"
+cp -f data/Roboto-Medium.ttf data/NotoSansSC-Medium.otf "$OUT/Forge/fonts/"
 [ -f "$OUT/Forge/forge.ini" ] || cp data/forge.ini "$OUT/Forge/"
 cp -f LICENSE "$OUT/Forge/licenses/LICENSE.txt"
-cp -f LICENSE-MHGU-Forge.txt THIRD_PARTY_NOTICES.md AI_DISCLOSURE.md data/LICENSE-Roboto.txt "$OUT/Forge/licenses/"
+cp -f LICENSE-MHGU-Forge.txt THIRD_PARTY_NOTICES.md AI_DISCLOSURE.md data/LICENSE-Roboto.txt data/LICENSE-NotoSansSC.txt "$OUT/Forge/licenses/"
 cp -f third_party/imgui/LICENSE.txt "$OUT/Forge/licenses/LICENSE-imgui.txt"
 
 # example plugin: compiled to check it still builds, not installed

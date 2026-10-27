@@ -230,6 +230,8 @@ Forge PC is MIT licensed (`LICENSE`). It builds on:
   `forge.dll` and `uifix.dll`. MIT, `third_party/imgui/LICENSE.txt`.
 - **Roboto** by Christian Robertson / Google (`data/Roboto-Medium.ttf`), the menu font as
   shipped with Dear ImGui and MHGU Forge. Apache License 2.0, `data/LICENSE-Roboto.txt`.
+- **Noto Sans SC** (`data/NotoSansSC-Medium.otf`), merged into the menu font for Chinese text.
+  SIL Open Font License 1.1, `data/LICENSE-NotoSansSC.txt`.
 - **[MHGU-Modding](https://github.com/RTHKKona/MHGU-Modding)** by Handburger: file format
   documentation and templates that UI Fix's understanding of `.gui` layouts is based on
   (reference only, no code included).

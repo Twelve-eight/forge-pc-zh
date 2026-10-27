@@ -27,6 +27,14 @@ the following third-party work.
 - License: Apache License 2.0. Full text: `data/LICENSE-Roboto.txt` (shipped as
   `licenses/LICENSE-Roboto.txt`).
 
+## Noto Sans SC font
+
+- What: `data/NotoSansSC-Medium.otf` (shipped as `Forge/fonts/NotoSansSC-Medium.otf`), merged
+  into the menu font for Chinese text.
+- Author: Google / Adobe, https://fonts.google.com/noto/specimen/Noto+Sans+SC
+- License: SIL Open Font License 1.1. Full text: `data/LICENSE-NotoSansSC.txt` (shipped as
+  `licenses/LICENSE-NotoSansSC.txt`).
+
 ## References (no code included)
 
 - MHGU-Modding by Handburger (https://github.com/RTHKKona/MHGU-Modding, MIT): file format
