@@ -1,5 +1,8 @@
 # Forge PC
 
+> 本仓是 Forge PC 的中文版分支(`Twelve-eight/forge-pc-zh`,私有):菜单界面汉化,并打包 Noto Sans SC 字体(`data/NotoSansSC-Medium.otf`,OFL 1.1,`data/LICENSE-NotoSansSC.txt`).
+> 上游 `https://github.com/GURecomp/forge-pc`(remote `upstream`);基线为上游 `d5e2b43`(Forge PC 0.7),本分支在其上多 3 条提交.
+
 A drag-and-drop mod loader for the recompiled PC build of Monster Hunter Generations Ultimate
 (1.4.0), in the spirit of Stracker's Loader for MH World. A port of
 [MHGU Forge](https://github.com/Fexty12573/forge) by Fexty, with the author's permission.
