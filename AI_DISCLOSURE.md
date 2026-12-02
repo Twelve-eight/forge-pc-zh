@@ -24,7 +24,7 @@ Forge PC was built with the help of an AI coding assistant (a large language mod
 - Forge PC is a port of Fexty's [MHGU Forge](https://github.com/Fexty12573/forge), done with the author's permission, and keeps its design, plugin API and licence notice. Third-party work is credited in `README.md` and `THIRD_PARTY_NOTICES.md`; reference-only material (such as the `.gui` layout documentation from MHGU-Modding) is not shipped as code.
 
 ## Licensing and responsibility
-The code is released under the licence in this repository (MIT, see `LICENSE` and `LICENSE-MHGU-Forge.txt`). Everything published here is published as-is, whoever or whatever typed it, and the project is maintained under the GURecomp handle. Report problems as ordinary issues.
+The code is released under the licence in this repository (MIT, see `LICENSE` and `LICENSE-MHGU-Forge.txt`). Everything published here is published as-is, whoever or whatever typed it; upstream Forge PC is maintained under the GURecomp handle, and this Chinese UI fork (`Twelve-eight/forge-pc-zh`) is maintained by Twelve-eight. Report fork-specific issues on this repository.
 
 ## Policy for contributions
 Contributions that used AI tools are fine if you disclose it in the pull request, understand and have tested what you submit, and can answer questions about it. Do not submit code you cannot explain, and do not submit anything that includes leaked SDK material, keys or game data.

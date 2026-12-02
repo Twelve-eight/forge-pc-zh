@@ -29,7 +29,7 @@ link /nologo /DLL /OUT:"%OUT%\Forge\forge.dll" /IMPLIB:%OBJ%\forge.lib %OBJ%\loa
 copy /y data\Roboto-Medium.ttf "%OUT%\Forge\fonts\" >nul
 copy /y data\NotoSansSC-Medium.otf "%OUT%\Forge\fonts\" >nul
 if not exist "%OUT%\Forge\forge.ini" copy /y data\forge.ini "%OUT%\Forge\" >nul
-rem licenses travel with the binaries (MIT / Apache 2.0 notices)
+rem licenses travel with the binaries (MIT / Apache 2.0 / OFL 1.1 notices)
 if not exist "%OUT%\Forge\licenses" mkdir "%OUT%\Forge\licenses"
 copy /y LICENSE "%OUT%\Forge\licenses\LICENSE.txt" >nul
 copy /y LICENSE-MHGU-Forge.txt "%OUT%\Forge\licenses\" >nul
